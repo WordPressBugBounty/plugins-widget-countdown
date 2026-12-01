@@ -4,7 +4,12 @@
 		//helper functions 
 		function getAttr(s, n) {
 			n = new RegExp(n + '=\"([^\"]+)\"', 'g').exec(s);
-			return n ?  window.decodeURIComponent(n[1]) : '';
+			if ( ! n ) return '';
+			try {
+				return window.decodeURIComponent(n[1]);
+			} catch ( err ) {
+				return ''; // malformed %-escape: leave the content as it is
+			}
 		};
 
 		function html( cls, data ) {
@@ -15,14 +20,22 @@
 
 		function replaceShortcodes( content ) {
 			return content.replace( /\[wpda_countdown([^\]]*)\]/g, function( all,attr) {
+				// Security: shortcodes with HTML/brackets in their attributes stay as plain text.
+				if ( /[<>\[]/.test( attr ) ) {
+					return all;
+				}
 				return html( 'wp-wpda_countdown', attr );
 			});
 		}
 
 		function restoreShortcodes( content ) {
 			return content.replace( /(?:<p(?: [^>]+)?>)*(<img [^>]+>)(?:<\/p>)*/g, function( match, image ) {
-				var data = getAttr( image, 'data-wpda_countdown-attr' );				
-				if ( data ) {
+				// Security: restore only this plugin's placeholders, and never turn the data into HTML.
+				if ( image.indexOf( 'wp-wpda_countdown' ) === -1 ) {
+					return match;
+				}
+				var data = getAttr( image, 'data-wpda_countdown-attr' );
+				if ( data && ! /[<>\[\]]/.test( data ) ) {
 					return '<p>[' + sh_tag + data + ']</p>';
 				}
 				return match;

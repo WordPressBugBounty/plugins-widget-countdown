@@ -294,7 +294,7 @@ class Wpda_Countdown_Admin_Menu {
 	// ─── TinyMCE integration ────────────────────────────────────
 
 	public function mce_plugins( $plugin_array ) {
-		$plugin_array['wpda_countdown'] = wpda_countdown_plugin_url . 'includes/admin/js/post_page_insert_button.js';
+		$plugin_array['wpda_countdown'] = wpda_countdown_plugin_url . 'includes/admin/js/post_page_insert_button.js?ver=' . rawurlencode( WPDA_COUNTDOWN_VERSION );
 		return $plugin_array;
 	}
 

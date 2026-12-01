@@ -77,8 +77,21 @@ class wpdevart_countdown_frontend {
 
 		$type = isset( $timer['timer_coundown_type'] ) ? $timer['timer_coundown_type'] : 'countdown';
 		if ( in_array( $type, array( 'evergreen_countdown', 'evergreen_countup' ), true ) ) {
-			// Evergreen is per-visitor — no global expiration, trust the client
-			return true;
+			if ( WPDA_COUNTDOWN_IS_PRO ) {
+				// Evergreen is per-visitor — no global expiration, trust the client
+				return true;
+			}
+			// Free shows evergreen timers as a normal countdown (see controller()), so check the end date below.
+		}
+
+		// Pro: a repeating timer keeps running after its first end date, so ask the
+		// countdown engine whether all repeat cycles are really over.
+		$repeat = isset( $timer['timer_coundown_repeat'] ) ? $timer['timer_coundown_repeat'] : 'none';
+		if ( WPDA_COUNTDOWN_IS_PRO && 'none' !== $repeat && class_exists( 'wpda_countdown_expiry_probe' ) ) {
+			$probe_timer             = array_merge( wpda_countdown_timer_page::get_default_values_array(), $timer );
+			$probe_timer['timer_id'] = $timer_id;
+			$probe = new wpda_countdown_expiry_probe( $probe_timer, wpda_countdown_theme_page::get_default_values_array() );
+			return $probe->is_over();
 		}
 
 		if ( empty( $timer['timer_end_date'] ) ) return false;

@@ -1,4 +1,5 @@
-<?php 
+<?php
+if ( ! defined( 'ABSPATH' ) ) exit;
 /*############################### WIDGET ###############################################*/
 
 class wpdevart_countdown extends WP_Widget {
@@ -49,7 +50,7 @@ class wpdevart_countdown extends WP_Widget {
 		// Before widget //
 		echo $before_widget;		
 		// Title of widget //
-		if ( $title ) { echo $before_title . $title . $after_title; }
+		if ( $title ) { echo $before_title . esc_html( $title ) . $after_title; }
 		// Widget output //
 		echo $this->wpdevart_generete_front_end($instance);
 		// After widget //		
@@ -132,31 +133,31 @@ class wpdevart_countdown extends WP_Widget {
         <p class="flb_field">
           <label for="title">Title:</label>
           <br>
-          <input id="<?php echo $this->get_field_id('title'); ?>" name="<?php echo $this->get_field_name('title'); ?>" type="text" value="<?php echo $instance['title']; ?>" class="widefat">
+          <input id="<?php echo $this->get_field_id('title'); ?>" name="<?php echo $this->get_field_name('title'); ?>" type="text" value="<?php echo esc_attr( $instance['title'] ); ?>" class="widefat">
         </p>
         
         <p class="flb_field">
           <label for="<?php echo $this->get_field_id('text_for_day'); ?>">Day field text:</label>
           <br>
-          <input id="<?php echo $this->get_field_id('text_for_day'); ?>" name="<?php echo $this->get_field_name('text_for_day'); ?>" type="text" value="<?php echo $instance['text_for_day']; ?>" class="widefat">
+          <input id="<?php echo $this->get_field_id('text_for_day'); ?>" name="<?php echo $this->get_field_name('text_for_day'); ?>" type="text" value="<?php echo esc_attr( $instance['text_for_day'] ); ?>" class="widefat">
         </p>
           
         <p class="flb_field">
           <label for="<?php echo $this->get_field_id('text_for_hour'); ?>">Hour field text:</label>
           <br>
-          <input id="<?php echo $this->get_field_id('text_for_hour'); ?>" name="<?php echo $this->get_field_name('text_for_hour'); ?>" type="text" value="<?php echo $instance['text_for_hour']; ?>" class="widefat">
+          <input id="<?php echo $this->get_field_id('text_for_hour'); ?>" name="<?php echo $this->get_field_name('text_for_hour'); ?>" type="text" value="<?php echo esc_attr( $instance['text_for_hour'] ); ?>" class="widefat">
         </p>
           
         <p class="flb_field">
           <label for="<?php echo $this->get_field_id('text_for_minut'); ?>">Minute field text:</label>
           <br>
-          <input id="<?php echo $this->get_field_id('text_for_minut'); ?>" name="<?php echo $this->get_field_name('text_for_minut'); ?>" type="text" value="<?php echo $instance['text_for_minut']; ?>" class="widefat">
+          <input id="<?php echo $this->get_field_id('text_for_minut'); ?>" name="<?php echo $this->get_field_name('text_for_minut'); ?>" type="text" value="<?php echo esc_attr( $instance['text_for_minut'] ); ?>" class="widefat">
         </p>
           
         <p class="flb_field">
           <label for="<?php echo $this->get_field_id('text_for_second'); ?>">Second field text:</label>
           <br>
-          <input id="<?php echo $this->get_field_id('text_for_second'); ?>" name="<?php echo $this->get_field_name('text_for_second'); ?>" type="text" value="<?php echo $instance['text_for_second']; ?>" class="widefat">
+          <input id="<?php echo $this->get_field_id('text_for_second'); ?>" name="<?php echo $this->get_field_name('text_for_second'); ?>" type="text" value="<?php echo esc_attr( $instance['text_for_second'] ); ?>" class="widefat">
         </p>
         
         
@@ -200,7 +201,7 @@ class wpdevart_countdown extends WP_Widget {
         <p class="experet_type_date">
         <label>Countdown expiry date :</label>
         <br>
-        <input type="text" id="<?php echo $this->get_field_id('end_time_date'); ?>" name="<?php echo $this->get_field_name('end_time_date'); ?>" value="<?php echo $instance['end_time_date'] ?>" class="wpdevart-date-time-picker" /><small>dd-mm-yyyy hh:ii</small>
+        <input type="text" id="<?php echo $this->get_field_id('end_time_date'); ?>" name="<?php echo $this->get_field_name('end_time_date'); ?>" value="<?php echo esc_attr( $instance['end_time_date'] ); ?>" class="wpdevart-date-time-picker" /><small>dd-mm-yyyy hh:ii</small>
         </p>
         <p class="flb_field experet_type_time">  
         <label>Countdown expiry time :</label>
@@ -236,12 +237,12 @@ class wpdevart_countdown extends WP_Widget {
         <p class="flb_field">
           <label for="<?php echo $this->get_field_id('content'); ?>">Message after countdown expired:</label>
           <br>
-          <textarea type="text" id="<?php echo $this->get_field_id('content'); ?>" name="<?php echo $this->get_field_name('content'); ?>"><?php echo $instance['content']; ?></textarea>   
+          <textarea type="text" id="<?php echo $this->get_field_id('content'); ?>" name="<?php echo $this->get_field_name('content'); ?>"><?php echo esc_textarea( $instance['content'] ); ?></textarea>   
         </p>
         <p class="flb_field">
           <label for="<?php echo $this->get_field_id('redirect_url'); ?>">Redirect URL:</label>
           <br>
-          <input id="<?php echo $this->get_field_id('redirect_url'); ?>" name="<?php echo $this->get_field_name('redirect_url'); ?>" type="text" value="<?php echo $instance['redirect_url']; ?>" class="widefat">
+          <input id="<?php echo $this->get_field_id('redirect_url'); ?>" name="<?php echo $this->get_field_name('redirect_url'); ?>" type="text" value="<?php echo esc_attr( $instance['redirect_url'] ); ?>" class="widefat">
         </p>
          <p class="flb_field">
             <label>Countdown timer position: </label>
@@ -256,13 +257,13 @@ class wpdevart_countdown extends WP_Widget {
          <p class="flb_field">
             <label for="<?php echo $this->get_field_id('top_ditance'); ?>">Distance from top:</label>
             <br>
-            <input id="<?php echo $this->get_field_id('top_ditance'); ?>" name="<?php echo $this->get_field_name('top_ditance'); ?>" type="text" value="<?php echo $instance['top_ditance']; ?>" class="widefat">
+            <input id="<?php echo $this->get_field_id('top_ditance'); ?>" name="<?php echo $this->get_field_name('top_ditance'); ?>" type="text" value="<?php echo esc_attr( $instance['top_ditance'] ); ?>" class="widefat">
         </p>
         
         <p class="flb_field">
             <label for="<?php echo $this->get_field_id('bottom_distance'); ?>">Distance from bottom:</label>
             <br>
-            <input id="<?php echo $this->get_field_id('bottom_distance'); ?>" name="<?php echo $this->get_field_name('bottom_distance'); ?>" type="text" value="<?php echo $instance['bottom_distance']; ?>" class="widefat">
+            <input id="<?php echo $this->get_field_id('bottom_distance'); ?>" name="<?php echo $this->get_field_name('bottom_distance'); ?>" type="text" value="<?php echo esc_attr( $instance['bottom_distance'] ); ?>" class="widefat">
         </p>
         
         <p class="flb_field">
@@ -278,7 +279,7 @@ class wpdevart_countdown extends WP_Widget {
         <p class="flb_field tr_button tr_circle tr_vertical_slide">
             <label for="<?php echo $this->get_field_id('font_color'); ?>">Countdown timer text color:</label>
             <br>
-            <input  class="color_option" id="<?php echo $this->get_field_id('font_color'); ?>" name="<?php echo $this->get_field_name('font_color'); ?>" type="text" value="<?php echo $instance['font_color']; ?>">
+            <input  class="color_option" id="<?php echo $this->get_field_id('font_color'); ?>" name="<?php echo $this->get_field_name('font_color'); ?>" type="text" value="<?php echo esc_attr( $instance['font_color'] ); ?>">
         </p>
         
         <?php if ( WPDA_COUNTDOWN_IS_PRO ) : ?>
@@ -399,6 +400,8 @@ class wpdevart_countdown extends WP_Widget {
 			$parametrs['countdown_font_famaly'] = 'monospace';
 			$parametrs['animation_type']        = 'none';
 		}
+		// Security: sanitize the values that are printed into the inline CSS/JavaScript.
+		$parametrs = wpdevart_countdown_front_end::sanitize_legacy_parametrs( $parametrs );
 		if(isset($parametrs['end_time_type']) && $parametrs['end_time_type']=='date'){
 			$end_date=explode(' ',$parametrs['end_time_date']);
 			$end_date_only_date=explode('-',$end_date[0]);
@@ -427,10 +430,10 @@ class wpdevart_countdown extends WP_Widget {
 				case 'button':
 			
 			$output_html.='<div class="countdown">
-				<span class="element_conteiner"><span  class="days time_left">'.$day_left.'</span><span class="time_description">'.$parametrs['text_for_day'].'</span></span>
-				<span class="element_conteiner"><span  class="hourse time_left">'.$hourse_left.'</span><span class="time_description">'.$parametrs['text_for_hour'].'</span></span>
-				<span class="element_conteiner"><span  class="minutes time_left">'.$minuts_left.'</span><span class="time_description">'.$parametrs['text_for_minut'].'</span></span>
-				<span class="element_conteiner"><span  class="secondes time_left">'.$seconds_left.'</span><span class="time_description">'.$parametrs['text_for_second'].'</span></span>
+				<span class="element_conteiner"><span  class="days time_left">'.$day_left.'</span><span class="time_description">'.wp_kses_post($parametrs['text_for_day']).'</span></span>
+				<span class="element_conteiner"><span  class="hourse time_left">'.$hourse_left.'</span><span class="time_description">'.wp_kses_post($parametrs['text_for_hour']).'</span></span>
+				<span class="element_conteiner"><span  class="minutes time_left">'.$minuts_left.'</span><span class="time_description">'.wp_kses_post($parametrs['text_for_minut']).'</span></span>
+				<span class="element_conteiner"><span  class="secondes time_left">'.$seconds_left.'</span><span class="time_description">'.wp_kses_post($parametrs['text_for_second']).'</span></span>
 			</div>';
 		 
 			break;
@@ -462,11 +465,12 @@ class wpdevart_countdown extends WP_Widget {
 		switch($parametrs['countdown_type']){
 		case 'button':
 		if(($day_left<=0 && $hourse_left<=0 && $minuts_left<=0 && $seconds_left<=0)){
-			if($parametrs['action_end_time']=='redirect'){
-				$output_js_code="window.location.replace('".$parametrs['redirect_url']."')";
+			$redirect_to=wpdevart_countdown_forntend_main::safe_url($parametrs['redirect_url']);
+			if($parametrs['action_end_time']=='redirect' && $redirect_to!==''){
+				$output_js_code="window.location.replace(".wpdevart_countdown_front_end::legacy_js_string($redirect_to).")";
 			}
 			elseif($parametrs['action_end_time']=='show_text'){
-				$output_js_code="jQuery('#main_countedown_widget_".self::$id_for_content." .countdown').html('".htmlspecialchars($parametrs['content'])."')";
+				$output_js_code="jQuery('#main_countedown_widget_".self::$id_for_content." .countdown').html(".wpdevart_countdown_front_end::legacy_js_string(esc_html($parametrs['content'])).")";
 			}
 			else{				
 				$output_js_code="jQuery('#main_countedown_widget_".self::$id_for_content." .countdown').html('')";
@@ -477,36 +481,37 @@ class wpdevart_countdown extends WP_Widget {
 		}
 		$output_js.="
         document.addEventListener('DOMContentLoaded', function(event) {
-			wpdevart_countdown_animated_element('".wpdevart_countdown_setting::get_animations_type_array($parametrs['animation_type'])."','main_countedown_widget_".self::$id_for_content."'); jQuery(window).scroll(function(){wpdevart_countdown_animated_element('".wpdevart_countdown_setting::get_animations_type_array($parametrs['animation_type'])."','main_countedown_widget_".self::$id_for_content."');});
+			wpdevart_countdown_animated_element('".esc_js(wpdevart_countdown_setting::get_animations_type_array($parametrs['animation_type']))."','main_countedown_widget_".self::$id_for_content."'); jQuery(window).scroll(function(){wpdevart_countdown_animated_element('".esc_js(wpdevart_countdown_setting::get_animations_type_array($parametrs['animation_type']))."','main_countedown_widget_".self::$id_for_content."');});
 			".$output_js_code."
 		});
 		";
 		break;
 		case 'circle':
 		$output_js_code="";
-		if($parametrs['action_end_time']=='redirect'){
-			$output_js_code="window.location.replace('".$parametrs['redirect_url']."')";
+		$redirect_to=wpdevart_countdown_forntend_main::safe_url($parametrs['redirect_url']);
+		if($parametrs['action_end_time']=='redirect' && $redirect_to!==''){
+			$output_js_code="window.location.replace(".wpdevart_countdown_front_end::legacy_js_string($redirect_to).")";
 		}
 		elseif($parametrs['action_end_time']=='show_text'){
-			$output_js_code="jQuery('#main_countedown_widget_".self::$id_for_content." .countdown').html('".htmlspecialchars($parametrs['content'])."')";
+			$output_js_code="jQuery('#main_countedown_widget_".self::$id_for_content." .countdown').html(".wpdevart_countdown_front_end::legacy_js_string(esc_html($parametrs['content'])).")";
 		}
 		else{				
 			$output_js_code="jQuery('#main_countedown_widget_".self::$id_for_content." .countdown').html('')";
 		}
 		$output_js.="
          document.addEventListener('DOMContentLoaded', function(event) {
-			wpdevart_countdown_animated_element('".wpdevart_countdown_setting::get_animations_type_array($parametrs['animation_type'])."','main_countedown_widget_".self::$id_for_content."'); jQuery(window).scroll(function(){wpdevart_countdown_animated_element('".wpdevart_countdown_setting::get_animations_type_array($parametrs['animation_type'])."','main_countedown_widget_".self::$id_for_content."');});
+			wpdevart_countdown_animated_element('".esc_js(wpdevart_countdown_setting::get_animations_type_array($parametrs['animation_type']))."','main_countedown_widget_".self::$id_for_content."'); jQuery(window).scroll(function(){wpdevart_countdown_animated_element('".esc_js(wpdevart_countdown_setting::get_animations_type_array($parametrs['animation_type']))."','main_countedown_widget_".self::$id_for_content."');});
             jQuery('#main_countedown_widget_".self::$id_for_content." .countdown').ClassyCountdown({
                 end: '".$time_diferent."',
                 now: '0',
                 labels: true,               
                 labelsOptions: {
                     lang: {
-                        days: '".$parametrs['text_for_day']."',
-                        hours: '".$parametrs['text_for_hour']."',
-                        minutes: '".$parametrs['text_for_minut']."',
-                        seconds: '".$parametrs['text_for_second']."'
-                    },                  
+                        days: ".wpdevart_countdown_front_end::legacy_js_string(wp_kses_post($parametrs['text_for_day'])).",
+                        hours: ".wpdevart_countdown_front_end::legacy_js_string(wp_kses_post($parametrs['text_for_hour'])).",
+                        minutes: ".wpdevart_countdown_front_end::legacy_js_string(wp_kses_post($parametrs['text_for_minut'])).",
+                        seconds: ".wpdevart_countdown_front_end::legacy_js_string(wp_kses_post($parametrs['text_for_second']))."
+                    },                
                 },
                 style: {
                     element: \"\",
@@ -515,37 +520,37 @@ class wpdevart_countdown extends WP_Widget {
                         gauge: {
                             thickness:".((float)((int)$parametrs['circle_border']/100)).",
                             bgColor: 'rgba(0,0,0,0)',
-                            fgColor: '".$parametrs['button_bg_color']."',
+                            fgColor: '".esc_js($parametrs['button_bg_color'])."',
                             lineCap: 'round'
                         },
-                        textCSS: 'font-family:".stripslashes($parametrs['countdown_font_famaly']).";  color:".stripslashes($parametrs['font_color']).";'
+                        textCSS: ".wpdevart_countdown_front_end::legacy_js_string('font-family:'.stripslashes($parametrs['countdown_font_famaly']).';  color:'.stripslashes($parametrs['font_color']).';')."
                     },
                     hours: {
                         gauge: {
                             thickness: ".((float)((int)$parametrs['circle_border']/100)).",
                             bgColor: 'rgba(0,0,0,0)',
-                            fgColor: '".$parametrs['button_bg_color']."',
+                            fgColor: '".esc_js($parametrs['button_bg_color'])."',
                             lineCap: 'round'
                         },
-                        textCSS: 'font-family:".stripslashes($parametrs['countdown_font_famaly']).";  color:".stripslashes($parametrs['font_color']).";'
+                        textCSS: ".wpdevart_countdown_front_end::legacy_js_string('font-family:'.stripslashes($parametrs['countdown_font_famaly']).';  color:'.stripslashes($parametrs['font_color']).';')."
                     },
                     minutes: {
                         gauge: {
                             thickness:".((float)((int)$parametrs['circle_border']/100)).",
                             bgColor: 'rgba(0,0,0,0)',
-                            fgColor: '".$parametrs['button_bg_color']."',
+                            fgColor: '".esc_js($parametrs['button_bg_color'])."',
                             lineCap: 'round'
                         },
-                        textCSS: 'font-family:".stripslashes($parametrs['countdown_font_famaly'])."; color:".stripslashes($parametrs['font_color']).";'
+                        textCSS: ".wpdevart_countdown_front_end::legacy_js_string('font-family:'.stripslashes($parametrs['countdown_font_famaly']).'; color:'.stripslashes($parametrs['font_color']).';')."
                     },
                     seconds: {
                         gauge: {
                             thickness: ".((float)((int)$parametrs['circle_border']/100)).",
                             bgColor:'rgba(0,0,0,0)',
-                            fgColor: '".$parametrs['button_bg_color']."',
+                            fgColor: '".esc_js($parametrs['button_bg_color'])."',
                             lineCap: 'round'
                         },
-                        textCSS: 'font-family:".stripslashes($parametrs['countdown_font_famaly'])."; color:".stripslashes($parametrs['font_color']).";'
+                        textCSS: ".wpdevart_countdown_front_end::legacy_js_string('font-family:'.stripslashes($parametrs['countdown_font_famaly']).'; color:'.stripslashes($parametrs['font_color']).';')."
                     }
         
                 },
@@ -557,35 +562,36 @@ class wpdevart_countdown extends WP_Widget {
 		break;
 		case 'vertical_slide':
 		$output_js_code="";
-		if($parametrs['action_end_time']=='redirect'){
-			$output_js_code="window.location.replace('".$parametrs['redirect_url']."')";
+		$redirect_to=wpdevart_countdown_forntend_main::safe_url($parametrs['redirect_url']);
+		if($parametrs['action_end_time']=='redirect' && $redirect_to!==''){
+			$output_js_code="window.location.replace(".wpdevart_countdown_front_end::legacy_js_string($redirect_to).")";
 		}
 		elseif($parametrs['action_end_time']=='show_text'){
-			$output_js_code="jQuery('#main_countedown_widget_".self::$id_for_content." .countdown').html('".htmlspecialchars($parametrs['content'])."')";
+			$output_js_code="jQuery('#main_countedown_widget_".self::$id_for_content." .countdown').html(".wpdevart_countdown_front_end::legacy_js_string(esc_html($parametrs['content'])).")";
 		}
 		else{				
 			$output_js_code="jQuery('#main_countedown_widget_".self::$id_for_content." .countdown').html('')";
 		}
 		if(($day_left<=0 && $hourse_left<=0 && $minuts_left<=0 && $seconds_left<=0)){
 		$output_js.=" document.addEventListener('DOMContentLoaded', function(event) {
-			wpdevart_countdown_animated_element('".wpdevart_countdown_setting::get_animations_type_array($parametrs['animation_type'])."','main_countedown_widget_".self::$id_for_content."'); jQuery(window).scroll(function(){wpdevart_countdown_animated_element('".wpdevart_countdown_setting::get_animations_type_array($parametrs['animation_type'])."','main_countedown_widget_".self::$id_for_content."');});
+			wpdevart_countdown_animated_element('".esc_js(wpdevart_countdown_setting::get_animations_type_array($parametrs['animation_type']))."','main_countedown_widget_".self::$id_for_content."'); jQuery(window).scroll(function(){wpdevart_countdown_animated_element('".esc_js(wpdevart_countdown_setting::get_animations_type_array($parametrs['animation_type']))."','main_countedown_widget_".self::$id_for_content."');});
 			".$output_js_code."
 			})";
 		}else{	
 			$output_js.=" document.addEventListener('DOMContentLoaded', function(event) {
-				wpdevart_countdown_animated_element('".wpdevart_countdown_setting::get_animations_type_array($parametrs['animation_type'])."','main_countedown_widget_".self::$id_for_content."'); jQuery(window).scroll(function(){wpdevart_countdown_animated_element('".wpdevart_countdown_setting::get_animations_type_array($parametrs['animation_type'])."','main_countedown_widget_".self::$id_for_content."');});
+				wpdevart_countdown_animated_element('".esc_js(wpdevart_countdown_setting::get_animations_type_array($parametrs['animation_type']))."','main_countedown_widget_".self::$id_for_content."'); jQuery(window).scroll(function(){wpdevart_countdown_animated_element('".esc_js(wpdevart_countdown_setting::get_animations_type_array($parametrs['animation_type']))."','main_countedown_widget_".self::$id_for_content."');});
 				jQuery('#main_countedown_widget_".self::$id_for_content." .countdown').timeTo({
 					".(($day_left<100)?' displayDays: 2,':'')."
 					seconds:".$time_diferent.",
 					lang:{
-							days: '".$parametrs['text_for_day']."',
-							hours: '".$parametrs['text_for_hour']."',
-							min: '".$parametrs['text_for_minut']."',
-							sec: '".$parametrs['text_for_second']."'
-						},                  
-				 
+							days: ".wpdevart_countdown_front_end::legacy_js_string(wp_kses_post($parametrs['text_for_day'])).",
+							hours: ".wpdevart_countdown_front_end::legacy_js_string(wp_kses_post($parametrs['text_for_hour'])).",
+							min: ".wpdevart_countdown_front_end::legacy_js_string(wp_kses_post($parametrs['text_for_minut'])).",
+							sec: ".wpdevart_countdown_front_end::legacy_js_string(wp_kses_post($parametrs['text_for_second']))."
+						},
+
 					displayCaptions: true,
-					fontSize: ".$parametrs['font_size'].",
+					fontSize: ".((float)$parametrs['font_size']).",
 					captionSize: ".((int)($parametrs['font_size']/2.2)).",
 					callback:function(){ ".$output_js_code."} 
 				}); 

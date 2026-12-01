@@ -113,13 +113,16 @@ function getCheckedFields(){
 	return checked;
 }
 
+// Security: escape label texts before they are put into the preview HTML.
+function escHtml(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');}
+
 function getTexts(){
 	var texts={};
 	var mode=gv('countdown_text_type')||'po_mo';
 	for(var i=0;i<fields.length;i++){
 		var f=fields[i];
 		if(mode==='standart'){
-			texts[f]=gv(textFieldMap[f])||defaultTexts[f];
+			texts[f]=escHtml(gv(textFieldMap[f])||defaultTexts[f]);
 		}else{
 			texts[f]=defaultTexts[f];
 		}

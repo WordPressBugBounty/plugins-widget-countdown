@@ -1,4 +1,5 @@
-<?php 
+<?php
+if ( ! defined( 'ABSPATH' ) ) exit;
 
 class wpdevart_countdown_front_end{
 	private $menu_name;
@@ -71,6 +72,9 @@ class wpdevart_countdown_front_end{
 			"content"				=>$content
 		), $atts);
 
+		// Security: sanitize the attribute values that are printed into the inline CSS/JavaScript.
+		$curent_value = self::sanitize_legacy_parametrs( $curent_value );
+
 		// Free build: lock styling fields to fixed values so existing shortcodes
 		// with pro attributes still render consistently, and downgrade pro types.
 		if ( ! WPDA_COUNTDOWN_IS_PRO ) {
@@ -114,10 +118,10 @@ class wpdevart_countdown_front_end{
 				case 'button':
 			
 			$output_html.='<div class="countdown">
-				<span class="element_conteiner"><span  class="days time_left">'.$day_left.'</span><span class="time_description">'.$curent_value['text_for_day'].'</span></span>
-				<span class="element_conteiner"><span  class="hourse time_left">'.$hourse_left.'</span><span class="time_description">'.$curent_value['text_for_hour'].'</span></span>
-				<span class="element_conteiner"><span  class="minutes time_left">'.$minuts_left.'</span><span class="time_description">'.$curent_value['text_for_minut'].'</span></span>
-				<span class="element_conteiner"><span  class="secondes time_left">'.$seconds_left.'</span><span class="time_description">'.$curent_value['text_for_second'].'</span></span>
+				<span class="element_conteiner"><span  class="days time_left">'.$day_left.'</span><span class="time_description">'.wp_kses_post($curent_value['text_for_day']).'</span></span>
+				<span class="element_conteiner"><span  class="hourse time_left">'.$hourse_left.'</span><span class="time_description">'.wp_kses_post($curent_value['text_for_hour']).'</span></span>
+				<span class="element_conteiner"><span  class="minutes time_left">'.$minuts_left.'</span><span class="time_description">'.wp_kses_post($curent_value['text_for_minut']).'</span></span>
+				<span class="element_conteiner"><span  class="secondes time_left">'.$seconds_left.'</span><span class="time_description">'.wp_kses_post($curent_value['text_for_second']).'</span></span>
 			</div>';
 		 
 			break;
@@ -165,11 +169,12 @@ class wpdevart_countdown_front_end{
 		$output_js_code='';
 			
 		if(($day_left<=0 && $hourse_left<=0 && $minuts_left<=0 && $seconds_left<=0)){
-			if($parametrs_for_countedown['action_end_time']=='redirect'){
-				$output_js_code="window.location.replace('".$parametrs_for_countedown['redirect_url']."')";
+			$redirect_to=wpdevart_countdown_forntend_main::safe_url($parametrs_for_countedown['redirect_url']);
+			if($parametrs_for_countedown['action_end_time']=='redirect' && $redirect_to!==''){
+				$output_js_code="window.location.replace(".self::legacy_js_string($redirect_to).")";
 			}
 			elseif($parametrs_for_countedown['action_end_time']=='show_text'){
-				$output_js_code="jQuery('#main_countedown_".self::$id_for_content." .countdown').html('".htmlspecialchars($parametrs_for_countedown['content'])."')";
+				$output_js_code="jQuery('#main_countedown_".self::$id_for_content." .countdown').html(".self::legacy_js_string(esc_html($parametrs_for_countedown['content'])).")";
 			}
 			else{				
 				$output_js_code="jQuery('#main_countedown_".self::$id_for_content." .countdown').html('')";
@@ -180,7 +185,7 @@ class wpdevart_countdown_front_end{
 		}
 				
 		$output_js.="
-        document.addEventListener('DOMContentLoaded', function(event) {			wpdevart_countdown_animated_element('".wpdevart_countdown_setting::get_animations_type_array($parametrs_for_countedown['animation_type'])."','main_countedown_".self::$id_for_content."'); jQuery(window).scroll(function(){wpdevart_countdown_animated_element('".wpdevart_countdown_setting::get_animations_type_array($parametrs_for_countedown['animation_type'])."','main_countedown_".self::$id_for_content."');});
+        document.addEventListener('DOMContentLoaded', function(event) {			wpdevart_countdown_animated_element('".esc_js(wpdevart_countdown_setting::get_animations_type_array($parametrs_for_countedown['animation_type']))."','main_countedown_".self::$id_for_content."'); jQuery(window).scroll(function(){wpdevart_countdown_animated_element('".esc_js(wpdevart_countdown_setting::get_animations_type_array($parametrs_for_countedown['animation_type']))."','main_countedown_".self::$id_for_content."');});
 			".$output_js_code."
 		});
 		";
@@ -188,29 +193,30 @@ class wpdevart_countdown_front_end{
 		case 'circle':
 		$output_js_code='';
 			
-		if($parametrs_for_countedown['action_end_time']=='redirect'){
-			$output_js_code="window.location.replace('".$parametrs_for_countedown['redirect_url']."')";
+		$redirect_to=wpdevart_countdown_forntend_main::safe_url($parametrs_for_countedown['redirect_url']);
+		if($parametrs_for_countedown['action_end_time']=='redirect' && $redirect_to!==''){
+			$output_js_code="window.location.replace(".self::legacy_js_string($redirect_to).")";
 		}
 		elseif($parametrs_for_countedown['action_end_time']=='show_text'){
-			$output_js_code="jQuery('#main_countedown_".self::$id_for_content." .countdown').html('".htmlspecialchars($parametrs_for_countedown['content'])."')";
+			$output_js_code="jQuery('#main_countedown_".self::$id_for_content." .countdown').html(".self::legacy_js_string(esc_html($parametrs_for_countedown['content'])).")";
 		}
 		else{				
 			$output_js_code="jQuery('#main_countedown_".self::$id_for_content." .countdown').html('')";
 		}
 		$output_js.="
         document.addEventListener('DOMContentLoaded', function(event) {
-			wpdevart_countdown_animated_element('".wpdevart_countdown_setting::get_animations_type_array($parametrs_for_countedown['animation_type'])."','main_countedown_".self::$id_for_content."'); jQuery(window).scroll(function(){wpdevart_countdown_animated_element('".wpdevart_countdown_setting::get_animations_type_array($parametrs_for_countedown['animation_type'])."','main_countedown_".self::$id_for_content."');});
+			wpdevart_countdown_animated_element('".esc_js(wpdevart_countdown_setting::get_animations_type_array($parametrs_for_countedown['animation_type']))."','main_countedown_".self::$id_for_content."'); jQuery(window).scroll(function(){wpdevart_countdown_animated_element('".esc_js(wpdevart_countdown_setting::get_animations_type_array($parametrs_for_countedown['animation_type']))."','main_countedown_".self::$id_for_content."');});
             jQuery('#main_countedown_".self::$id_for_content." .countdown').ClassyCountdown({
                 end: '".$time_diferent."',
                 now: '0',
                 labels: true,               
                 labelsOptions: {
                     lang: {
-                        days: '".$parametrs_for_countedown['text_for_day']."',
-                        hours: '".$parametrs_for_countedown['text_for_hour']."',
-                        minutes: '".$parametrs_for_countedown['text_for_minut']."',
-                        seconds: '".$parametrs_for_countedown['text_for_second']."'
-                    },                  
+                        days: ".self::legacy_js_string(wp_kses_post($parametrs_for_countedown['text_for_day'])).",
+                        hours: ".self::legacy_js_string(wp_kses_post($parametrs_for_countedown['text_for_hour'])).",
+                        minutes: ".self::legacy_js_string(wp_kses_post($parametrs_for_countedown['text_for_minut'])).",
+                        seconds: ".self::legacy_js_string(wp_kses_post($parametrs_for_countedown['text_for_second']))."
+                    },                
                 },
                 style: {
                     element: \"\",
@@ -219,37 +225,37 @@ class wpdevart_countdown_front_end{
                         gauge: {
                             thickness:".((float)((int)$parametrs_for_countedown['circle_border']/100)).",
                             bgColor: 'rgba(0,0,0,0)',
-                            fgColor: '".$parametrs_for_countedown['button_bg_color']."',
+                            fgColor: '".esc_js($parametrs_for_countedown['button_bg_color'])."',
                             lineCap: 'round'
                         },
-                        textCSS: 'font-family:".stripslashes($parametrs_for_countedown['countdown_font_famaly']).";  color:".stripslashes($parametrs_for_countedown['font_color']).";'
+                        textCSS: ".self::legacy_js_string('font-family:'.stripslashes($parametrs_for_countedown['countdown_font_famaly']).';  color:'.stripslashes($parametrs_for_countedown['font_color']).';')."
                     },
                     hours: {
                         gauge: {
                             thickness: ".((float)((int)$parametrs_for_countedown['circle_border']/100)).",
                             bgColor: 'rgba(0,0,0,0)',
-                            fgColor: '".$parametrs_for_countedown['button_bg_color']."',
+                            fgColor: '".esc_js($parametrs_for_countedown['button_bg_color'])."',
                             lineCap: 'round'
                         },
-                        textCSS: 'font-family:".stripslashes($parametrs_for_countedown['countdown_font_famaly']).";  color:".stripslashes($parametrs_for_countedown['font_color']).";'
+                        textCSS: ".self::legacy_js_string('font-family:'.stripslashes($parametrs_for_countedown['countdown_font_famaly']).';  color:'.stripslashes($parametrs_for_countedown['font_color']).';')."
                     },
                     minutes: {
                         gauge: {
                             thickness:".((float)((int)$parametrs_for_countedown['circle_border']/100)).",
                             bgColor: 'rgba(0,0,0,0)',
-                            fgColor: '".$parametrs_for_countedown['button_bg_color']."',
+                            fgColor: '".esc_js($parametrs_for_countedown['button_bg_color'])."',
                             lineCap: 'round'
                         },
-                        textCSS: 'font-family:".stripslashes($parametrs_for_countedown['countdown_font_famaly'])."; color:".stripslashes($parametrs_for_countedown['font_color']).";'
+                        textCSS: ".self::legacy_js_string('font-family:'.stripslashes($parametrs_for_countedown['countdown_font_famaly']).'; color:'.stripslashes($parametrs_for_countedown['font_color']).';')."
                     },
                     seconds: {
                         gauge: {
                             thickness: ".((float)((int)$parametrs_for_countedown['circle_border']/100)).",
                             bgColor:'rgba(0,0,0,0)',
-                            fgColor: '".$parametrs_for_countedown['button_bg_color']."',
+                            fgColor: '".esc_js($parametrs_for_countedown['button_bg_color'])."',
                             lineCap: 'round'
                         },
-                        textCSS: 'font-family:".stripslashes($parametrs_for_countedown['countdown_font_famaly'])."; color:".stripslashes($parametrs_for_countedown['font_color']).";'
+                        textCSS: ".self::legacy_js_string('font-family:'.stripslashes($parametrs_for_countedown['countdown_font_famaly']).'; color:'.stripslashes($parametrs_for_countedown['font_color']).';')."
                     }
         
                 },
@@ -261,35 +267,36 @@ class wpdevart_countdown_front_end{
 		break;
 		case 'vertical_slide':
 		$output_js_code="";
-		if($parametrs_for_countedown['action_end_time']=='redirect'){
-			$output_js_code="window.location.replace('".$parametrs_for_countedown['redirect_url']."')";
+		$redirect_to=wpdevart_countdown_forntend_main::safe_url($parametrs_for_countedown['redirect_url']);
+		if($parametrs_for_countedown['action_end_time']=='redirect' && $redirect_to!==''){
+			$output_js_code="window.location.replace(".self::legacy_js_string($redirect_to).")";
 		}
 		elseif($parametrs_for_countedown['action_end_time']=='show_text'){
-			$output_js_code="jQuery('#main_countedown_".self::$id_for_content." .countdown').html('".htmlspecialchars($parametrs_for_countedown['content'])."')";
+			$output_js_code="jQuery('#main_countedown_".self::$id_for_content." .countdown').html(".self::legacy_js_string(esc_html($parametrs_for_countedown['content'])).")";
 		}
 		else{				
 			$output_js_code="jQuery('#main_countedown_".self::$id_for_content." .countdown').html('')";
 		}
 		if(($day_left<=0 && $hourse_left<=0 && $minuts_left<=0 && $seconds_left<=0)){
 		$output_js.=" document.addEventListener('DOMContentLoaded', function(event) {
-			wpdevart_countdown_animated_element('".wpdevart_countdown_setting::get_animations_type_array($parametrs_for_countedown['animation_type'])."','main_countedown_".self::$id_for_content."'); jQuery(window).scroll(function(){wpdevart_countdown_animated_element('".wpdevart_countdown_setting::get_animations_type_array($parametrs_for_countedown['animation_type'])."','main_countedown_".self::$id_for_content."');});
+			wpdevart_countdown_animated_element('".esc_js(wpdevart_countdown_setting::get_animations_type_array($parametrs_for_countedown['animation_type']))."','main_countedown_".self::$id_for_content."'); jQuery(window).scroll(function(){wpdevart_countdown_animated_element('".esc_js(wpdevart_countdown_setting::get_animations_type_array($parametrs_for_countedown['animation_type']))."','main_countedown_".self::$id_for_content."');});
 			".$output_js_code."
 			})";
 		}else{	
 			$output_js.=" document.addEventListener('DOMContentLoaded', function(event) {
-				wpdevart_countdown_animated_element('".wpdevart_countdown_setting::get_animations_type_array($parametrs_for_countedown['animation_type'])."','main_countedown_".self::$id_for_content."'); jQuery(window).scroll(function(){wpdevart_countdown_animated_element('".wpdevart_countdown_setting::get_animations_type_array($parametrs_for_countedown['animation_type'])."','main_countedown_".self::$id_for_content."');});
+				wpdevart_countdown_animated_element('".esc_js(wpdevart_countdown_setting::get_animations_type_array($parametrs_for_countedown['animation_type']))."','main_countedown_".self::$id_for_content."'); jQuery(window).scroll(function(){wpdevart_countdown_animated_element('".esc_js(wpdevart_countdown_setting::get_animations_type_array($parametrs_for_countedown['animation_type']))."','main_countedown_".self::$id_for_content."');});
 				jQuery('#main_countedown_".self::$id_for_content." .countdown').timeTo({
 					".(($day_left<100)?' displayDays: 2,':'')."
 					seconds:".$time_diferent.",
 					lang:{
-							days: '".$parametrs_for_countedown['text_for_day']."',
-							hours: '".$parametrs_for_countedown['text_for_hour']."',
-							min: '".$parametrs_for_countedown['text_for_minut']."',
-							sec: '".$parametrs_for_countedown['text_for_second']."'
-						},                  
-				 
+							days: ".self::legacy_js_string(wp_kses_post($parametrs_for_countedown['text_for_day'])).",
+							hours: ".self::legacy_js_string(wp_kses_post($parametrs_for_countedown['text_for_hour'])).",
+							min: ".self::legacy_js_string(wp_kses_post($parametrs_for_countedown['text_for_minut'])).",
+							sec: ".self::legacy_js_string(wp_kses_post($parametrs_for_countedown['text_for_second']))."
+						},
+
 					displayCaptions: true,
-					fontSize: ".$parametrs_for_countedown['font_size'].",
+					fontSize: ".((float)$parametrs_for_countedown['font_size']).",
 					captionSize: ".((int)($parametrs_for_countedown['font_size']/2.2)).",
 					callback:function(){ ".$output_js_code."} 
 				}); 
@@ -339,6 +346,70 @@ class wpdevart_countdown_front_end{
 			break;
 		}
 		return $output_css;
+	}
+
+	/**
+	 * Sanitize the legacy countdown parameters (shortcode attributes and widget
+	 * settings) that are printed into the inline CSS and JavaScript.
+	 * Valid values (numbers, colors, font names, positions, animation names)
+	 * are returned unchanged, any other characters are removed.
+	 *
+	 * @param array $params Countdown parameters.
+	 * @return array
+	 */
+	public static function sanitize_legacy_parametrs( $params ) {
+		$params = (array) $params;
+
+		// Numeric values (sizes, distances, border width/radius).
+		foreach ( array( 'top_ditance', 'bottom_distance', 'circle_size', 'circle_border', 'border_radius', 'font_size' ) as $key ) {
+			if ( isset( $params[ $key ] ) ) {
+				$params[ $key ] = preg_replace( '/[^0-9.\-]/', '', (string) $params[ $key ] );
+			}
+		}
+
+		// Colors (#hex, rgb(), rgba(), hsl(), rgb(0 0 0 / 50%), var(--name), color names).
+		foreach ( array( 'font_color', 'button_bg_color' ) as $key ) {
+			if ( isset( $params[ $key ] ) ) {
+				$params[ $key ] = preg_replace( '/[^#a-zA-Z0-9(),.%\s\/\-]/', '', (string) $params[ $key ] );
+				// A color never loads a file.
+				if ( preg_match( '/(url|src|image)\s*\(/i', $params[ $key ] ) ) {
+					$params[ $key ] = '';
+				}
+			}
+		}
+
+		// Font family list (letters, digits, spaces, commas, dots, quotes, hyphens, underscores).
+		if ( isset( $params['countdown_font_famaly'] ) ) {
+			$params['countdown_font_famaly'] = (string) preg_replace( '/[^\p{L}\p{N}\s,._\-\'"]/u', '', (string) $params['countdown_font_famaly'] );
+		}
+
+		// Text alignment (left / center / right).
+		if ( isset( $params['content_position'] ) ) {
+			$params['content_position'] = preg_replace( '/[^a-zA-Z\-]/', '', (string) $params['content_position'] );
+		}
+
+		// Animation name - only the known animations are allowed.
+		if ( isset( $params['animation_type'] ) ) {
+			$allowed_animations = array_merge( array( 'none', 'random', 'hinge' ), wpdevart_countdown_setting::$list_of_animations );
+			if ( ! in_array( $params['animation_type'], $allowed_animations, true ) ) {
+				$params['animation_type'] = 'none';
+			}
+		}
+
+		return $params;
+	}
+
+	/**
+	 * Encode a value as a JavaScript string literal (including the quotes) that is
+	 * safe to print inside an inline <script>. The JavaScript value stays exactly
+	 * the same as the original text (URLs keep their "&" characters).
+	 *
+	 * @param string $value Text to encode.
+	 * @return string
+	 */
+	public static function legacy_js_string( $value ) {
+		$json = wp_json_encode( (string) $value, JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT );
+		return ( false === $json ) ? '""' : $json;
 	}
 }
 ?>

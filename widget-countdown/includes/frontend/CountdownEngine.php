@@ -554,7 +554,7 @@ class wpdevart_countdown_forntend_main{
 		$p["after_countdown_text"]=$this->timer["after_countdown_text"];
 		$p["before_countup_start_type"]=$this->timer["before_countup_start_type"];
 		$p["before_countup_text"]=$this->timer["before_countup_text"];
-		$p["before_countup_redirect"]=isset($this->timer["before_countup_redirect"])?$this->timer["before_countup_redirect"]:"";
+		$p["before_countup_redirect"]=isset($this->timer["before_countup_redirect"])?self::safe_url($this->timer["before_countup_redirect"]):"";
 		$p["coundown_type"]=$this->timer["timer_coundown_type"];
 		$p["is_evergreen"]=!empty($this->timer["is_evergreen"]);
 		$p["evergreen_duration"]=isset($this->timer["evergreen_duration"])?$this->timer["evergreen_duration"]:0;
@@ -563,10 +563,10 @@ class wpdevart_countdown_forntend_main{
 		$p["evergreen_expire_mode"]=isset($this->timer["evergreen_expire_mode"])?$this->timer["evergreen_expire_mode"]:"duration";
 		$p["evergreen_daily_expire_time"]=isset($this->timer["evergreen_daily_expire_time"])?$this->timer["evergreen_daily_expire_time"]:"23:59";
 		$p["after_countdown_button_text"]=isset($this->timer["after_countdown_button_text"])?$this->timer["after_countdown_button_text"]:"Shop Now";
-		$p["after_countdown_button_url"]=isset($this->timer["after_countdown_button_url"])?$this->timer["after_countdown_button_url"]:"";
+		$p["after_countdown_button_url"]=isset($this->timer["after_countdown_button_url"])?self::safe_url($this->timer["after_countdown_button_url"]):"";
 		$p["after_countdown_css_selector"]=isset($this->timer["after_countdown_css_selector"])?$this->timer["after_countdown_css_selector"]:"";
 		$p["timer_id"]=$this->timer["timer_id"];
-		$p["after_countdown_redirect"]=$this->timer["after_countdown_redirect"];
+		$p["after_countdown_redirect"]=self::safe_url($this->timer["after_countdown_redirect"]);
 		$display_days=$this->theme["countdown_date_display"];
 		if(is_array($display_days)){
 			$normalized=array();
@@ -580,6 +580,37 @@ class wpdevart_countdown_forntend_main{
 		$p["bottom_html_text"]=isset($this->timer["bottom_countdown_show_html"])?$this->timer["bottom_countdown_show_html"]:'';
 		$p["display_days_texts"]=$this->get_texts();
 		return $p;
+	}
+
+	/**
+	 * Security: clean a redirect / button URL.
+	 * - Absolute URLs must use a safe protocol (http, https, mailto, tel, app links...),
+	 *   so javascript:, data:, vbscript: (also hidden with entities or tabs) become ''.
+	 * - Relative URLs (/page, page, ../page, ?query, #anchor) are kept as typed;
+	 *   only characters that are unsafe in HTML/JavaScript are encoded.
+	 * Query strings with "&" are kept unchanged.
+	 *
+	 * @param mixed $url URL entered by the user.
+	 * @return string
+	 */
+	public static function safe_url($url){
+		if(!is_string($url)) return "";
+		$url=trim($url);
+		if($url==="") return "";
+		// What a browser would read: character references decoded (also without ";"), control characters removed.
+		$seen=preg_replace_callback('/&#(x[0-9a-f]+|[0-9]+);?/i',function($m){
+			$code=(strtolower($m[1][0])==='x')?hexdec(substr($m[1],1)):(int)$m[1];
+			return ($code>0&&$code<0x110000)?html_entity_decode('&#'.$code.';',ENT_QUOTES|ENT_HTML5,'UTF-8'):'';
+		},$url);
+		$seen=html_entity_decode($seen,ENT_QUOTES|ENT_HTML5,'UTF-8');
+		$seen=preg_replace('/[\x00-\x20\x7f]+/','',$seen);
+		if(preg_match('/^([a-z][a-z0-9+.\-]*):/i',$seen,$scheme)){
+			// Absolute URL: the protocol must be written plainly and be an allowed one.
+			if(stripos($url,$scheme[1].':')!==0) return "";
+			return esc_url_raw($url,array_merge(wp_allowed_protocols(),array('whatsapp','viber','skype','tg','intent')));
+		}
+		// Relative URL.
+		return str_replace(array('"','<','>',' '),array('%22','%3C','%3E','%20'),preg_replace('/[\x00-\x1f\x7f]+/','',$url));
 	}
 
 	protected function get_texts(){
@@ -611,7 +642,7 @@ class wpdevart_countdown_forntend_stanadart_view extends wpdevart_countdown_forn
 		$params_array["gorup_animation"]=$this->theme["countdown_standart_gorup_animation"];
 		$params_array["inline"]=$this->theme["countdown_standart_display_inline"];
 		$params_array["effect"]=($this->theme["countdown_standart_animation_type"]=="random")?Wpda_Countdown_Admin_Fields::random_animation():$this->theme["countdown_standart_animation_type"];
-		$params_converted_to_js_objec=wp_json_encode($params_array);
+		$params_converted_to_js_objec=wp_json_encode($params_array,JSON_HEX_TAG|JSON_HEX_AMP);
 		$countdown_html='<div class="wpdevart_countdown_standart" id="wpdevart_countdown_'.self::$id_counter.'"></div>';
 		$countdown_script='<script>document.addEventListener("DOMContentLoaded",function(){wpdevart_countdown_standart("wpdevart_countdown_'.self::$id_counter.'",'.$params_converted_to_js_objec.')})</script>';
 		$countdown_style='<style>'.$this->get_css('wpdevart_countdown_'.self::$id_counter).'</style>';
@@ -677,7 +708,7 @@ class wpdevart_countdown_forntend_vertical_view extends wpdevart_countdown_fornt
 		$params_array["gorup_animation"]=$this->theme["countdown_vertical_gorup_animation"];
 		$params_array["inline"]=$this->theme["countdown_vertical_display_inline"];
 		$params_array["effect"]=($this->theme["countdown_vertical_animation_type"]=="random")?Wpda_Countdown_Admin_Fields::random_animation():$this->theme["countdown_vertical_animation_type"];
-		$params_converted_to_js_objec=wp_json_encode($params_array);
+		$params_converted_to_js_objec=wp_json_encode($params_array,JSON_HEX_TAG|JSON_HEX_AMP);
 		
 		$countdown_html='<div class="wpdevart_countdown_vertical" id="wpdevart_countdown_'.self::$id_counter.'"></div>';
 		$countdown_script='<script>document.addEventListener("DOMContentLoaded",function(){setTimeout(function(){wpdevart_countdown_vertical("wpdevart_countdown_'.self::$id_counter.'",'.$params_converted_to_js_objec.')},100)})</script>';
@@ -748,12 +779,13 @@ class wpdevart_countdown_forntend_circle_view extends wpdevart_countdown_fornten
 		$params_array["bg_color"]=$this->theme["countdown_circle_border_color_outside"];
 		$params_array["fg_color"]=$this->theme["countdown_circle_border_color_inside"];
 		$params_array["thickness"]=$this->theme["countdown_circle_width_parcents"]/100;
-		$params_array["linecap"]=$this->theme["countdown_circle_type_of_rounding"];
-		$params_array["direction"]=$this->theme["countdown_circle_border_direction"];
+		// Security: these two values are printed into SVG attributes, so only the known options are allowed.
+		$params_array["linecap"]=in_array($this->theme["countdown_circle_type_of_rounding"],array('butt','round'),true)?$this->theme["countdown_circle_type_of_rounding"]:'round';
+		$params_array["direction"]=($this->theme["countdown_circle_border_direction"]==='left')?'left':'right';
 		$params_array["gorup_animation"]=$this->theme["countdown_circle_gorup_animation"];
 		$params_array["inline"]=isset($this->theme["countdown_circle_display_inline"])?$this->theme["countdown_circle_display_inline"]:"0";
 		$params_array["effect"]=($this->theme["countdown_circle_animation_type"]=="random")?Wpda_Countdown_Admin_Fields::random_animation():$this->theme["countdown_circle_animation_type"];
-		$params_converted_to_js_objec=wp_json_encode($params_array);
+		$params_converted_to_js_objec=wp_json_encode($params_array,JSON_HEX_TAG|JSON_HEX_AMP);
 		$countdown_html='<div class="wpdevart_countdown_circle" id="wpdevart_countdown_'.self::$id_counter.'"></div>';
 		$countdown_script='<script>document.addEventListener("DOMContentLoaded",function(){wpdevart_countdown_circle("wpdevart_countdown_'.self::$id_counter.'",'.$params_converted_to_js_objec.')})</script>';
 		$countdown_style='<style>'.$this->get_css('wpdevart_countdown_'.self::$id_counter).'</style>';
@@ -800,7 +832,7 @@ class wpdevart_countdown_forntend_flip_view extends wpdevart_countdown_forntend_
 		$params_array["gorup_animation"]=isset($this->theme["countdown_flip_gorup_animation"])?$this->theme["countdown_flip_gorup_animation"]:"group";
 		$params_array["inline"]=isset($this->theme["countdown_flip_display_inline"])?$this->theme["countdown_flip_display_inline"]:"0";
 		$params_array["effect"]=isset($this->theme["countdown_flip_animation_type"])?(($this->theme["countdown_flip_animation_type"]=="random")?Wpda_Countdown_Admin_Fields::random_animation():$this->theme["countdown_flip_animation_type"]):"none";
-		$params_converted_to_js_objec=wp_json_encode($params_array);
+		$params_converted_to_js_objec=wp_json_encode($params_array,JSON_HEX_TAG|JSON_HEX_AMP);
 		$id='wpdevart_countdown_'.self::$id_counter;
 		$countdown_html='<div class="wpdevart_countdown_flip" id="'.$id.'"></div>';
 		$countdown_script='<script>document.addEventListener("DOMContentLoaded",function(){wpdevart_countdown_flip("'.$id.'",'.$params_converted_to_js_objec.')})</script>';
@@ -849,5 +881,14 @@ class wpdevart_countdown_forntend_flip_view extends wpdevart_countdown_forntend_
 		$g=max(0,hexdec(substr($hex,2,2))-round(255*$percent/100));
 		$b=max(0,hexdec(substr($hex,4,2))-round(255*$percent/100));
 		return '#'.str_pad(dechex($r),2,'0',STR_PAD_LEFT).str_pad(dechex($g),2,'0',STR_PAD_LEFT).str_pad(dechex($b),2,'0',STR_PAD_LEFT);
+	}
+}
+
+// Server-side check used by the WooCommerce "set product out of stock" AJAX request:
+// a repeating timer is over only when the countdown engine has no more repeat cycles.
+class wpda_countdown_expiry_probe extends wpdevart_countdown_forntend_main{
+	public function is_over(){
+		$p=$this->build_common_params();
+		return $p["seconds_left"]<=0 && empty($p["repeat_points"]);
 	}
 }

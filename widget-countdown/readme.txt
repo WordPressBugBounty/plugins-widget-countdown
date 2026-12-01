@@ -3,8 +3,8 @@ Contributors: wpdevart
 Donate link: http://wpdevart.com/wordpress-countdown-plugin
 Tags: countdown, countdown widget, countdown timer,  countdown system, countdown generator
 Requires at least: 3.3.0
-Tested up to: 6.9.4
-Stable tag: 3.0.1
+Tested up to: 7.1
+Stable tag: 3.1.0
 License: GPLv3
 License URI: http://www.gnu.org/licenses/gpl-3.0.html
 
@@ -143,6 +143,11 @@ This is a one-time payment, so you only need to pay once.
 5.  Back-end 
 
 == Changelog ==
+
+= 3.1.0 =
+
+*  Security fix: the [wpdevart_countdown] shortcode attributes (including redirect_url) and the old Countdown widget settings are now sanitized and escaped before they are printed into the page (CVE-2026-16495).
+*  Security hardening: timer redirect and button URLs only accept real URLs, the old Countdown widget settings form, the theme preview and the Classic editor button now escape their values, the WooCommerce "out of stock" request is checked against the timer's real end, and the old plugin files can no longer be opened directly.
 
 = 3.0.1 =
 

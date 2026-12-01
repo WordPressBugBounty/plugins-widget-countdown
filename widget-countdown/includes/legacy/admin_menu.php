@@ -1,4 +1,5 @@
-<?php 
+<?php
+if ( ! defined( 'ABSPATH' ) ) exit;
 class wpdevart_countdown_admin_menu{
 	
 	private $menu_name;
@@ -50,6 +51,10 @@ class wpdevart_countdown_admin_menu{
 	  echo $context;
 	}
 	public function wpdevart_countdown_window_insert_content(){
+		// Security: only users who can edit posts or pages may open this popup.
+		if ( ! current_user_can( 'edit_posts' ) && ! current_user_can( 'edit_pages' ) ) {
+			wp_die( '', '', array( 'response' => 403 ) );
+		}
 		//wp_enqueue_script('jquery-ui-slider');
 		?>
         <style>

@@ -342,6 +342,11 @@ class wpda_countdown_timer_page{
 			}
 		}
 
+		// Security: the redirect and button fields must be real URLs (no javascript: etc.).
+		foreach ( array( 'after_countdown_redirect', 'after_countdown_button_url', 'before_countup_redirect' ) as $url_key ) {
+			$data[ $url_key ] = ( isset( $data[ $url_key ] ) && is_string( $data[ $url_key ] ) ) ? wpdevart_countdown_forntend_main::safe_url( $data[ $url_key ] ) : '';
+		}
+
 		// Validate start/end dates (only for non-evergreen timers where dates are authoritative)
 		if ( ! in_array( $data['timer_coundown_type'], array( 'evergreen_countdown', 'evergreen_countup' ), true ) ) {
 			$start_ts = self::parse_timer_date( $data['timer_start_time'] );

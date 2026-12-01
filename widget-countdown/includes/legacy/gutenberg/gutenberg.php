@@ -1,4 +1,5 @@
 <?php
+if ( ! defined( 'ABSPATH' ) ) exit;
 class wpda_countdown_basic_gutenberg{	
 	private $plugin_url;
 	function __construct($plugin_url){
