@@ -18,17 +18,14 @@ td{
 	float:right;
 	margin-top:14px;
 }
-.header_action_buttons .button-primary{
-	border-radius: 6px;
-	padding: 4px 16px;
-	font-size: 13px;
-	height: 34px;
-}
+.header_action_buttons .button-primary,
 .header_action_buttons .button-secondary{
 	border-radius: 6px;
-	padding: 4px 16px;
+	padding: 0 16px;
 	font-size: 13px;
 	height: 34px;
+	line-height: 32px;
+	vertical-align: middle;
 }
 .header{
 	width:100%;

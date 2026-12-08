@@ -62,9 +62,26 @@ class wpdevart_countdown_frontend {
 
 		$product = wc_get_product( $product_id );
 		if ( ! $product ) wp_die( '0' );
-		$product->set_stock_status( 'outofstock' );
-		$product->save();
+
+		// Do it only once for this countdown, so a product that the shop owner
+		// restocks by hand stays in stock (changing the countdown resets this).
+		$done_key = $this->out_of_stock_key( $timer_id );
+		if ( get_post_meta( $product_id, '_wpda_countdown_out_of_stock_done', true ) === $done_key ) wp_die( '0' );
+		update_post_meta( $product_id, '_wpda_countdown_out_of_stock_done', $done_key );
+		if ( 'outofstock' !== $product->get_stock_status() ) {
+			$product->set_stock_status( 'outofstock' );
+			$product->save();
+		}
 		wp_die( '1' );
+	}
+
+	/**
+	 * Identifies one countdown setting (timer id + its saved options), used to set a
+	 * product out of stock only once per countdown.
+	 */
+	private function out_of_stock_key( $timer_id ) {
+		$row = wpda_countdown()->timer_repository()->find( $timer_id );
+		return md5( (int) $timer_id . '|' . ( $row ? $row->option_value : '' ) );
 	}
 
 	/**
@@ -350,34 +367,40 @@ class wpdevart_countdown_frontend {
 		}
 
 		if($timer===null) return;
-		echo $this->controller($timer, $theme);
+		$countdown_html=$this->controller($timer, $theme);
+		echo $countdown_html;
 
 		// inject out-of-stock AJAX ONLY for per-product countdowns, not global
 		if($is_per_product && is_product() && get_option('wpdevart_countdown_woo_after_expire','nothing')==='out_of_stock'){
+			// Watch THIS product's countdown (by its id), not just the last matching element on the page.
+			$countdown_id=preg_match('/id="(wpdevart_countdown_\d+)"/',(string)$countdown_html,$id_match)?$id_match[1]:'';
+			if($countdown_id==='') return;
+			// Nothing to watch if the product is already out of stock or this countdown was already handled.
+			$wc_product=function_exists('wc_get_product')?wc_get_product($prod_id):null;
+			if(!$wc_product||'outofstock'===$wc_product->get_stock_status()) return;
+			if(get_post_meta($prod_id,'_wpda_countdown_out_of_stock_done',true)===$this->out_of_stock_key($timer)) return;
 			$nonce=wp_create_nonce('wpda_woo_expire_'.$prod_id);
+			// When the countdown has shown no running digits for 10 seconds (it ended while the
+			// visitor was here, or it had already ended before the page loaded), ask the server
+			// once. The server checks the real end time itself before changing the stock.
 			echo '<script>(function(){
-				var fired=false,wasActive=false,goneAt=0;
+				var fired=false,goneAt=0;
+				var running=".wpdevart_countdown_element,.wpda_flip_unit";
 				function findEl(){
-					var all=document.querySelectorAll("[id^=wpdevart_countdown_]");
-					return all.length?all[all.length-1]:null;
+					return document.getElementById("'.esc_js($countdown_id).'");
 				}
 				var check=setInterval(function(){
 					if(fired) return;
 					var el=findEl();
 					if(!el) return;
-					var cd=el.querySelector(".wpdevart_countdown_element");
-					if(cd){wasActive=true;goneAt=0;return;}
-					if(wasActive&&!cd){
-						if(!goneAt){goneAt=Date.now();return;}
-						if(Date.now()-goneAt<10000) return;
-						var recheck=findEl();
-						if(recheck&&recheck.querySelector(".wpdevart_countdown_element")){goneAt=0;return;}
-						fired=true;clearInterval(check);
-						var x=new XMLHttpRequest();
-						x.open("POST","'.esc_url(admin_url('admin-ajax.php')).'");
-						x.setRequestHeader("Content-Type","application/x-www-form-urlencoded");
-						x.send("action=wpda_woo_expire_product&product_id='.intval($prod_id).'&nonce='.esc_js($nonce).'");
-					}
+					if(el.querySelector(running)){goneAt=0;return;}
+					if(!goneAt){goneAt=Date.now();return;}
+					if(Date.now()-goneAt<10000) return;
+					fired=true;clearInterval(check);
+					var x=new XMLHttpRequest();
+					x.open("POST","'.esc_url(admin_url('admin-ajax.php')).'");
+					x.setRequestHeader("Content-Type","application/x-www-form-urlencoded");
+					x.send("action=wpda_woo_expire_product&product_id='.intval($prod_id).'&nonce='.esc_js($nonce).'");
 				},2000);
 				setTimeout(function(){clearInterval(check);},86400000);
 			})()</script>';

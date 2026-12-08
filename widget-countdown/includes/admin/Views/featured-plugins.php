@@ -3,6 +3,24 @@ defined( 'ABSPATH' ) || exit;
 
 $plugins = array(
 	array(
+		'image' => 'estimated-delivery-date.png',
+		'url'   => 'https://wpdevart.com/woocommerce-estimated-delivery-date-plugin',
+		'title' => 'WooCommerce Estimated Delivery Date',
+		'desc'  => 'This is a powerful tool for adding and managing estimated delivery dates for your products.',
+	),
+	array(
+		'image' => 'deposits-payment-plans.png',
+		'url'   => 'https://wpdevart.com/woocommerce-deposits-payment-plans-plugin/',
+		'title' => 'WooCommerce Deposits & Payment Plans',
+		'desc'  => 'Offer deposits, installments, and flexible partial payments. It also takes care of schedules, payment links, and more.',
+	),
+	array(
+		'image' => 'pre-order.png',
+		'url'   => 'https://wpdevart.com/woocommerce-pre-order-plugin-with-deposits/',
+		'title' => 'WooCommerce Pre-order',
+		'desc'  => 'This plugin allows you to turn any product into a pre-order item with a release date and countdown.',
+	),
+	array(
 		'image' => 'gallery-album-icon.png',
 		'url'   => 'https://wpdevart.com/wordpress-gallery-plugin',
 		'title' => 'WordPress Gallery plugin',
@@ -51,10 +69,10 @@ $plugins = array(
 		'desc'  => 'WordPress Facebook comments plugin will help you to display Facebook Comments on your website. You can use Facebook Comments on your pages/posts.',
 	),
 	array(
-		'image' => 'countdown.jpg',
-		'url'   => 'https://wpdevart.com/wordpress-countdown-plugin/',
-		'title' => 'WordPress Countdown plugin',
-		'desc'  => 'WordPress Countdown plugin is an nice tool for creating countdown timers for your website posts/pages and widgets.',
+		'image' => 'request-quote.png',
+		'url'   => 'https://wpdevart.com/woocommerce-request-a-quote-plugin',
+		'title' => 'WooCommerce Request a Quote',
+		'desc'  => 'This plugin is very useful if you need to collect quote requests, offer custom deals, and much more.',
 	),
 	array(
 		'image' => 'lightbox.png',
@@ -69,10 +87,10 @@ $plugins = array(
 		'desc'  => 'Facebook like box plugin will help you to display Facebook like box on your website, just add Facebook Like box widget to sidebar or insert it into posts/pages and use it.',
 	),
 	array(
-		'image' => 'poll.png',
-		'url'   => 'https://wpdevart.com/wordpress-polls-plugin',
-		'title' => 'WordPress Polls system',
-		'desc'  => 'WordPress Polls system is an handy tool for creating polls and survey forms for your visitors. You can use our polls on widgets, posts and pages.',
+		'image' => 'wishlist-quick-view.png',
+		'url'   => 'https://wpdevart.com/woocommerce-wishlist-quick-view-plugin',
+		'title' => 'WooCommerce Wishlist & Quick View',
+		'desc'  => 'WooCommerce Wishlist and Quick View plugin is a must-have tool for any online store.',
 	),
 );
 

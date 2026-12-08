@@ -858,7 +858,8 @@ class wpdevart_countdown_forntend_flip_view extends wpdevart_countdown_forntend_
 		$css.=$id."{max-width:100%;width:".$t["countdown_global_width"].$t["countdown_global_width_metrick"]." !important;text-align:".$t["countdown_horizontal_position"]." !important;";
 		$css.="--wpda-fc-w:".$w."px;--wpda-fc-h:".$h."px;--wpda-fc-fs:".$fs."px;--wpda-fc-gap:".$gap."px;}";
 		$css.=$id." .wpda_flip_wrap{gap:var(--wpda-fc-gap,".$gap."px) !important;}";
-		$css.=$id." .wpda_fc{width:var(--wpda-fc-w,".$w."px) !important;height:var(--wpda-fc-h,".$h."px) !important;font-size:var(--wpda-fc-fs,".$fs."px) !important;color:".$color." !important;font-family:".$ff." !important;}";
+		// --wpda-fc-k widens a card that shows more than 2 digits (e.g. 1402 days); set by the flip JS.
+		$css.=$id." .wpda_fc{width:calc(var(--wpda-fc-w,".$w."px) * var(--wpda-fc-k,1)) !important;height:var(--wpda-fc-h,".$h."px) !important;font-size:var(--wpda-fc-fs,".$fs."px) !important;color:".$color." !important;font-family:".$ff." !important;}";
 		$css.=$id." .wpda_fc b.t,".$id." .wpda_fc b.ft{background:".$bg." !important;border-radius:".$br."px ".$br."px 0 0 !important;}";
 		$css.=$id." .wpda_fc b.b,".$id." .wpda_fc b.fb{background:".$bg2." !important;border-radius:0 0 ".$br."px ".$br."px !important;}";
 		$css.=$id." .wpda_fc b::before{line-height:var(--wpda-fc-h,".$h."px) !important;}";

@@ -1,18 +1,18 @@
-=== Countdown Timer - Widget Countdown ===
+=== Countdown Timer & CountUp, Sales Countdown for WooCommerce ===
 Contributors: wpdevart
 Donate link: http://wpdevart.com/wordpress-countdown-plugin
 Tags: countdown, countdown widget, countdown timer,  countdown system, countdown generator
 Requires at least: 3.3.0
 Tested up to: 7.1
-Stable tag: 3.1.0
+Stable tag: 3.1.1
 License: GPLv3
 License URI: http://www.gnu.org/licenses/gpl-3.0.html
 
-WordPress Countdown Plugin - Create and embed countdown timers in your posts, pages, and widgets (integrated with WooCommerce and Elementor).
+Countdown and CountUp timers for posts, pages, widgets and WooCommerce sales, with Gutenberg block, Elementor widget and shortcode.
 
 == Description ==
 
-WordPress Countdown Plugin - Create and embed countdown timers in your posts, pages, and widgets (integrated with WooCommerce and Elementor). Our WordPress countdown plugin allows users to create beautiful and functional timers in just a few minutes.
+Countdown Timer & CountUp, WooCommerce Sales Countdown - Create and embed countdown timers in your posts, pages, and widgets (integrated with WooCommerce and Elementor). Our WordPress countdown plugin allows users to create beautiful and functional timers in just a few minutes.
 
 Designed to boost engagement and create urgency, the plugin allows you to easily display beautiful, animated timers for events, product launches, promotions, or special offers—without requiring any coding skills.
 
@@ -30,46 +30,76 @@ Our plugin has two versions: free and premium. Let's take a look at the features
 
 ### Free version Features
 
-*   **Easy install and use**
-*   **Works perfectly with all versions of WordPress**
-*   **Fully Responsive**
-*   **Ability to create unlimited Timers**
-*   **Ability to use on pages/posts and widgets**
-*   **Time Zones (full list of ~100 timezones)**
-*   **Ability to select the action after time expired**
-*   **Ability to type message after time expired**
-*   **Countdown position (left/center/right)**
-*   **Countdown width (px / %)**
-*   **"Classic B&W" theme**
-*   **WooCommerce integration**
-*   **Elementor integration**
-*   **Gutenberg block**
-*   **Supports Legacy Gutenberg**
-*   **Supports Classic Editor**
-*   **User friendly back-end**
-*   **Tested on popular WordPress themes**
+*   **Unlimited countdown timers and themes**
+*   **Fully responsive on desktop, tablet and mobile**
+*   **Start and end date with an easy date & time picker**
+*   **About 100 time zones**
+*   **Before the timer starts: hide it, show text/HTML, or redirect to a URL**
+*   **After the timer expires: hide the countdown or show text/HTML**
+*   **Text/HTML above and below the countdown**
+*   **Fully customizable Standard design: colors, fonts, font sizes, padding, margin, borders, border radius and spacing**
+*   **Countdown width (px / %) and position (left / center / right)**
+*   **Your own labels for Days, Hours, Minutes and Seconds, or WordPress translation files**
+*   **Live preview while you edit a theme**
+*   **Ready-made "Classic B&W" theme**
+*   **WooCommerce countdown on all products or on a single product**
+*   **9 positions on the product page and 5 on shop / category pages**
+*   **Gutenberg block, Elementor widget, Classic Editor button, shortcode and sidebar widget**
+*   **Quick countdown: just pick an end date, no timer setup needed**
+*   **Old countdown shortcodes and widgets keep working**
+*   **Easy to install, user-friendly back-end**
 
-You can upgrade from the free version to [WordPress Countdown Premium](http://wpdevart.com/wordpress-countdown-plugin/) to access some features.
+You can upgrade from the free version to [WordPress Countdown Premium](http://wpdevart.com/wordpress-countdown-plugin/) to gain access to all features.
 
 ### Premium version features
 
-*   **40 Premium themes (10 Standard + 10 Vertical + 10 Circle + 10 Flip)**
-*   **Count up, Evergreen countdown, Evergreen count up**
-*   **Countdown repeat: Restart after ends, Every X hours, Daily, Weekly, Monthly**
-*   **All evergreen settings (duration, expire mode, restart behavior, daily expire time)**
-*   **All repeat settings (interval, day-of-week, day-of-month, stop conditions)**
-*   **After timer expires: Redirect to URL, Show button, Hide page content, Show hidden content (free only gets Hide / Show text)**
-*   **Select the countdown timer fields you want to display (free is locked to Days / Hours / Minutes / Seconds)**
-*   **Display elements inline (Fit on one row) — responsive auto-scaling**
-*   **Set animation for each element or for group**
-*   **Animation Effect (fadeIn, bounceIn, flipIn, rotateIn, and 25+ more)**
-*   **Vertical — full settings (slide-digit animation)**
-*   **Circle — full settings (SVG ring animation)**
-*   **Flip Clock — full settings (3D flap animation)**
-*   **Popup timers (size, position, fixed/absolute, background, border, animation)**
-*   **Sticky Bar timers**
-*   **Premium Support**
+*   **Count up timer**
+*   **4 designs: Standard, Vertical slider, Circle and Flip Clock**
+*   **40 ready-made themes (10 Standard + 10 Vertical + 10 Circle + 10 Flip)**
+*   **Evergreen countdown and evergreen count up (a personal timer for each visitor)**
+*   **Evergreen options: duration, restart immediately or after a delay, or expire daily at a set time**
+*   **Recurring countdown: restart after it ends, every X hours, daily, weekly (choose the days) or monthly**
+*   **Stop repeating never, after X times, or on a specific date**
+*   **After the timer expires: redirect to a URL, show a button, hide page content or reveal hidden content**
+*   **Choose which units to show, including weeks**
+*   **Fit on one row with responsive auto-scaling**
+*   **37 animation effects, for the whole countdown or for each element, or random**
+*   **Countdown popup**
+*   **Countdown sticky bar at the top or bottom of the page**
+*   **Display rules for the popup and sticky bar: pages, posts, categories, custom post types, taxonomies, front page, archives, search, 404 page, mobile / desktop, logged-in / logged-out visitors**
+*   **Circle and vertical slider styles, colors, fonts and animations for the old countdown widget and shortcode**
+*   **Premium support**
 *   **and much more...**
+
+➡ **[GET PREMIUM VERSION NOW!](https://wpdevart.com/wordpress-countdown-plugin/)**
+
+### WooCommerce Sales Countdown
+
+Nothing sells a limited-time offer like a clock that is running out. With the WooCommerce sales countdown you can add a timer to every product in your store at once, or pick a different timer and design for a single product. Show it in one of 9 places on the product page, such as next to the price or right above the Add to Cart button, and in 5 places on your shop and category pages. Use it for Black Friday and Cyber Monday, flash sales, daily deals, seasonal discounts or the last days of a product. The countdown is included in the free version.
+
+### Recurring Countdown Timer
+
+Some offers come back again and again, and a recurring countdown restarts by itself, so you set it up once and never touch it again. Restart the timer as soon as it ends, or run it every few hours with a pause in between. You can also run it every day between two times, on the weekdays you choose, or on a set day of each month. Stop the cycle after a number of repeats or on a specific date, or let it run forever. It's perfect for daily deals, weekly specials, happy hours, opening hours and regular live streams. Recurring countdowns are a Premium feature.
+
+### Count Up Timer
+
+Not every timer counts down. A count up timer shows how much time has passed since a date, so it's great for "open for 3 years", "last update 5 days ago", milestones, anniversaries, uptime and "days without an accident" counters. As with the countdown, you can show text, hide the timer or redirect visitors before the start date arrives. The count up timer is a Premium feature.
+
+### Evergreen Countdown Timer
+
+An evergreen countdown starts fresh for each visitor and is remembered in their browser, so every visitor gets their own deadline. Set the duration, for example 10 minutes, 24 hours or 3 days. Then choose what happens when it ends: restart right away, restart after a waiting period, or stay expired. You can also make it expire every day at a set time, such as midnight in the visitor's own time zone, for a natural "deal ends tonight" message. It works well on sales pages, webinar sign-ups, lead magnets and welcome offers. Evergreen countdown and count up are Premium features.
+
+### Flip Clock, Circle and Vertical Countdown Designs
+
+The free version gives you a clean Standard design where you control colors, fonts, sizes, borders and spacing, with a live preview while you edit. Premium adds three more styles: the classic Flip Clock with 3D flaps, a Circle design with animated progress rings, and a Vertical design with sliding digits. Start from 40 ready-made themes and adjust them to match your brand. Add one of 37 entrance animations, show weeks if your event is far away, and let the countdown shrink to fit on one row on small screens.
+
+### Countdown Popup and Sticky Bar
+
+Put your deadline where nobody can miss it. The countdown popup shows a timer with your title and message, and the sticky bar keeps a slim countdown at the top or bottom of every page with an optional close button. Both come with display rules: choose the pages, posts, categories, custom post types and archives where they appear, show them only on mobile or desktop, or only to logged-in or logged-out visitors. The sticky bar can also hide itself when the countdown ends. The popup and sticky bar are Premium features.
+
+### Countdown Timer for Gutenberg, Elementor and Any Theme
+
+Add a countdown the way you already build pages: with the Gutenberg block, the Elementor widget, the Classic Editor button, a shortcode, or the sidebar widget. Pick a saved timer and theme, or use "Quick Date" mode and just choose an end date. Each timer has its own time zone, so the deadline is correct wherever your visitors are. Labels can be your own words or come from WordPress translation files. Holiday countdowns for Christmas, Halloween or New Year, product launches, webinars, concerts, registration deadlines, coming soon pages: it's all a few clicks away.
 
 **If you find a bug in our plugin or have a question, please contact us at support@wpdevart.com.**
 
@@ -143,6 +173,11 @@ This is a one-time payment, so you only need to pay once.
 5.  Back-end 
 
 == Changelog ==
+
+= 3.1.1 =
+
+*  Fixed a styling bug.
+*  Fixed: WooCommerce "Set product out of stock" after the countdown expires now works.
 
 = 3.1.0 =
 
