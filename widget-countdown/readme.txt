@@ -3,8 +3,8 @@ Contributors: wpdevart
 Donate link: http://wpdevart.com/wordpress-countdown-plugin
 Tags: countdown, countdown widget, countdown timer,  countdown system, countdown generator
 Requires at least: 3.3.0
-Tested up to: 7.1
-Stable tag: 3.1.1
+Tested up to: 7.2
+Stable tag: 3.1.2
 License: GPLv3
 License URI: http://www.gnu.org/licenses/gpl-3.0.html
 
@@ -105,6 +105,18 @@ Add a countdown the way you already build pages: with the Gutenberg block, the E
 
 With the WpDevArt Countdown plugin, you can create a wide variety of themed and purpose-driven timers tailored to different occasions and campaigns. This includes festive countdowns for major holidays like Christmas, Halloween, and New Year’s, as well as promotional timers for sales events such as Black Friday or limited-time discounts. It’s equally effective for event-based countdowns like product launches, webinars, concerts, or registration deadlines. Users can also build evergreen timers for ongoing offers, personal milestone countdowns (birthdays, anniversaries), and even daily or weekly recurring timers. With full customization options, each countdown can be styled to match the mood of the occasion—whether it’s a festive holiday theme, a high-energy sales campaign, or a clean, professional event reminder.
 
+### Our Plugins
+
+[WooCommerce Request a Quote Plugin](https://wordpress.org/plugins/wpdevart-request-a-quote-quote-to-order-for-woocommerce/)
+[WooCommerce Estimated Delivery Date Plugin](https://wordpress.org/plugins/wpdevart-estimated-delivery-date-for-woocommerce/)
+[WooCommerce Pre-Orders Plugin](https://wordpress.org/plugins/wpdevart-pre-orders-for-woocommerce/)
+[WooCommerce Wishlist Plugin](https://wordpress.org/plugins/wda-wishlist-and-quick-view-for-woocommerce/)
+[Duplicate & Repeat Orders for WooCommerce](https://wordpress.org/plugins/wpdevart-duplicate-repeat-orders-for-woocommerce/)
+[AI Schema & GEO for WooCommerce](https://wordpress.org/plugins/wda-ai-schema-geo-for-woocommerce/)
+[WordPress Booking Calendar Plugin](https://wordpress.org/plugins/booking-calendar/)
+[WordPress Coming Soon Plugin](https://wordpress.org/plugins/coming-soon-page/)
+[WordPress Organization Chart Plugin](https://wordpress.org/plugins/organization-chart/)
+
 ### Our Countdown old version:
 
 https://www.youtube.com/watch?v=fiTP-j8J1S4
@@ -173,6 +185,10 @@ This is a one-time payment, so you only need to pay once.
 5.  Back-end 
 
 == Changelog ==
+
+= 3.1.2 =
+
+*  The "Pro" labels in the admin panel are now capitalized.
 
 = 3.1.1 =
 

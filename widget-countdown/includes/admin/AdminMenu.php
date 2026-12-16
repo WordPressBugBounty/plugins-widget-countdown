@@ -62,8 +62,8 @@ class Wpda_Countdown_Admin_Menu {
 			'wpda_countdown_menu', 'Themes', 'Themes', 'manage_options',
 			'wpda_countdown_themes', array( $this, 'page_theme' )
 		);
-		$popup_label  = WPDA_COUNTDOWN_IS_PRO ? 'Popup'      : 'Popup <span style="color:#7052fb;font-weight:600;">(pro)</span>';
-		$sticky_label = WPDA_COUNTDOWN_IS_PRO ? 'Sticky Bar' : 'Sticky Bar <span style="color:#7052fb;font-weight:600;">(pro)</span>';
+		$popup_label  = WPDA_COUNTDOWN_IS_PRO ? 'Popup'      : 'Popup <span style="color:#7052fb;font-weight:600;">(Pro)</span>';
+		$sticky_label = WPDA_COUNTDOWN_IS_PRO ? 'Sticky Bar' : 'Sticky Bar <span style="color:#7052fb;font-weight:600;">(Pro)</span>';
 		$popup_page = add_submenu_page(
 			'wpda_countdown_menu', 'Popup', $popup_label, 'manage_options',
 			'wpda_countdown_popup_settings', array( $this, 'page_popup' )

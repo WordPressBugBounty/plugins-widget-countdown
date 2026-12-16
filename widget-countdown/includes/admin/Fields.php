@@ -178,7 +178,7 @@ class Wpda_Countdown_Admin_Fields {
 			<?php endif; ?>
 			<span class="wpdevart-title"><?php echo esc_html( $args['title'] ); ?></span>
 			<?php if ( $show_badge ) : ?>
-				<span class="wpda_pro_badge">(pro)</span>
+				<span class="wpda_pro_badge">(Pro)</span>
 			<?php endif; ?>
 		</td>
 		<?php
