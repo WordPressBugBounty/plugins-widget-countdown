@@ -63,10 +63,10 @@ $plugins = array(
 		'desc'  => 'YouTube Embed plugin is an convenient tool for adding videos to your website. Use YouTube Embed plugin for adding YouTube videos in posts/pages, widgets.',
 	),
 	array(
-		'image' => 'facebook-comments-icon.png',
-		'url'   => 'https://wpdevart.com/wordpress-facebook-comments-plugin/',
-		'title' => 'Wpdevart Social comments',
-		'desc'  => 'WordPress Facebook comments plugin will help you to display Facebook Comments on your website. You can use Facebook Comments on your pages/posts.',
+		'image' => 'duplicate-page.png',
+		'url'   => 'https://wpdevart.com/wordpress-duplicate-page-plugin-easily-clone-posts-and-pages/',
+		'title' => 'WordPress Duplicate plugin',
+		'desc'  => 'Our WordPress duplicate plugin lets you clone any page, post, custom post type item, WooCommerce product, or navigation menu with one click.',
 	),
 	array(
 		'image' => 'request-quote.png',

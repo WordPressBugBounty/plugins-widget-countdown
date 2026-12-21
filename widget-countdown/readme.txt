@@ -4,7 +4,7 @@ Donate link: http://wpdevart.com/wordpress-countdown-plugin
 Tags: countdown, countdown widget, countdown timer,  countdown system, countdown generator
 Requires at least: 3.3.0
 Tested up to: 7.2
-Stable tag: 3.1.2
+Stable tag: 3.1.3
 License: GPLv3
 License URI: http://www.gnu.org/licenses/gpl-3.0.html
 
@@ -185,6 +185,10 @@ This is a one-time payment, so you only need to pay once.
 5.  Back-end 
 
 == Changelog ==
+
+= 3.1.3 =
+
+*  A featured plugin has been replaced.
 
 = 3.1.2 =
 
